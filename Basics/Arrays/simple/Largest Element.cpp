@@ -6,8 +6,15 @@ class Solution
 public:
     static int largestelement(vector<int> &nums)
     {
-        sort(nums.begin(), nums.end());
-        return nums.back();
+        int maxval = nums[0];
+        for (int i = 1; i < nums.size(); i++)
+        {
+            if (nums[i] > maxval)
+            {
+                maxval = nums[i];
+            }
+        }
+        return maxval;
     }
 };
 int main()
