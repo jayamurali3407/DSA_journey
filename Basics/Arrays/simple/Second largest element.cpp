@@ -6,18 +6,41 @@ class Solution
 public:
     int secondlargestelement(vector<int> &nums)
     {
-        int k = nums.size();
-        int largest = nums.back();
-        int secondlargest = -1;
+        // this is a brute force approach by using the sorting and travesing backword
+        // int k = nums.size();
+        // sort(nums.begin(), nums.end());
+        // int largest = nums.back();
+        // int secondlargest = -1;
 
-        for (int i = k - 2; i >= 0; i--)
+        // for (int i = k - 2; i >= 0; i--)
+        // {
+        //     if (nums[i] != largest)
+        //     {
+        //         secondlargest = nums[i];
+        //         break;
+        //     }
+        // }
+        // return secondlargest;
+
+        // this is a optimal approach
+
+        int largest = INT_MIN;
+        int secondlargest = INT_MIN;
+
+        for (int i = 0; i < nums.size(); i++)
         {
-            if (nums[i] != largest)
+            if (nums[i] > largest)
+            {
+                secondlargest = largest;
+                largest = nums[i];
+            }
+            else if (nums[i] > secondlargest && nums[i] < largest)
             {
                 secondlargest = nums[i];
-                break;
             }
         }
+        if (secondlargest == INT_MIN)
+            return -1;
         return secondlargest;
     }
 };
